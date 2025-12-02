@@ -15,16 +15,23 @@ app.use(express.static(__dirname + '/public'))
 
 app.post('/images/single', upload.single('imagenPerfil'), (req, res) => {
     console.log('req.file', req.file)
+    const body = req.body
     saveImage(req.file)
-    res.send('termina')
+    // res.send('termina')
+    return res.status(200).json({
+        ...body,
+        url: `${__dirname}/upload/${req.file.originalname}`
+    })
 })
 app.get('/', (req, res) => {
     res.send('back')
 })
 app.post('/images/multi', upload.array('photos', 10), (req, res) => {
+
     console.log('req.files', req.files)
     req.files.map(saveImage)
     res.send('termina multi')
+
 })
 
 function saveImage(file) {
